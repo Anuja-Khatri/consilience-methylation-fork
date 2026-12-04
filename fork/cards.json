@@ -1,0 +1,117 @@
+{
+  "_meta": {
+    "status": "confirmed",
+    "note": "Typed claims from the two papers' own sentences. Every field is backed by a verbatim source sentence with its location, and each was checked against that sentence. No language model is used in the verdict: compare.py is a deterministic script over the typed fields below (comparison_inputs). Built with Claude as a coding assistant, under the author's direction. The scientific reading is the author's, offered as a question between two literatures, not a correction.",
+    "papers": {
+      "IGSR": "Saveliev, Holt, Seedat, Bentley, Weatherall, van der Schaar. Influence-Guided Symbolic Regression. arXiv 2605.29184v1, 27 May 2026.",
+      "CW2019": "Cholewa-Waclaw et al. Quantitative modelling predicts the impact of DNA methylation on RNA polymerase II traffic. PNAS 116(30):14995, 2019. Open access PMC6660794."
+    }
+  },
+  "cards": [
+    {
+      "claim_id": "IGSR-1",
+      "paper": "IGSR",
+      "system": "HCT116 human colorectal carcinoma cells",
+      "intervention": "5-azacytidine (hypomethylating agent) to deplete DNA methylation, versus DMSO control",
+      "mediator_status": "unstated: the IGSR paper does not mention MeCP2 or any mediator for this effect",
+      "observable": "pause frequency and pause strength of Pol II at gene-body pause sites, measured by eNET-seq (discrete pause metrics)",
+      "region_scope": "gene bodies (intragenic)",
+      "relation": "removing methylation increases pausing; stated as an inverse relationship between methylation and pausing",
+      "conditions": "two biological replicates; ~3000 gene-body pause sites per condition; eNET-seq; 5-aza versus DMSO",
+      "source_sentence": "\"The experimental data revealed a significant increase in both the frequency and strength of Pol II pauses in the hypomethylated cells relative to DMSO-treated controls.\" (section From Symbolic Model to Wet-Lab Verification, p.7)",
+      "notes": "5-azacytidine is not a single-variable manipulation of methylation: as a ribonucleoside it also perturbs RNA metabolism, incorporates into DNA with a DNA-damage response, and is cytotoxic in proliferating cells (DrugBank DB00928, secondary sources). MeCP2 is expressed in HCT116 in the external literature (Luo and Ge 2020) but is not mentioned in the IGSR paper."
+    },
+    {
+      "claim_id": "IGSR-2",
+      "paper": "IGSR",
+      "system": "HCT116 human colorectal carcinoma cells (hypothesis stated for intragenic methylation generally)",
+      "intervention": "none (this card is the derived directional hypothesis, not an experiment)",
+      "mediator_status": "unstated",
+      "observable": "transcriptional pausing (and, by the paper's phrasing, elongation)",
+      "region_scope": "gene bodies (intragenic)",
+      "relation": "intragenic CpG methylation suppresses pausing and so facilitates elongation (methylation reduces slowing)",
+      "conditions": "stated as a biological hypothesis derived from the discovered equation",
+      "source_sentence": "\"DNA methylation in gene bodies acts to suppress transcriptional pausing.\" (p.7, quoted hypothesis)",
+      "notes": "IGSR contrasts this with known promoter-methylation suppression of initiation and calls the role of intragenic methylation in elongation less defined and often debated."
+    },
+    {
+      "claim_id": "CW2019-1",
+      "paper": "CW2019",
+      "system": "Lund Human Mesencephalic (LUHMES)-derived human dopaminergic neurons",
+      "intervention": "a spectrum of LUHMES lines expressing seven levels of MeCP2, from knockout through wild-type to 11-fold overexpression; global DNA methylation held constant",
+      "mediator_status": "MeCP2 is necessary and the mediator: the effect scales with MeCP2 level and is abolished by MeCP2 mutants that cannot bind methylated DNA (R111G) or recruit NCoR (R306C)",
+      "observable": "gene-expression change (Log2FC by RNA-seq) as a function of gene-body mCG density; transcription output, with the Pol II slowdown and queueing inferred by the model",
+      "region_scope": "gene bodies (promoter dependence is near zero)",
+      "relation": "more gene-body methylation, read by more MeCP2, means more repression; the slope is proportional to MeCP2 level (methylation increases slowing)",
+      "conditions": "RNA-seq across seven cell lines; identical global methylation across lines; whole-genome bisulfite methylation",
+      "source_sentence": "\"the maximum slope of the Log2FC vs. rho_mCG in gene bodies ... was strikingly proportional to MeCP2 levels\" (Results, Global Changes)",
+      "notes": "Methylation itself is not manipulated; it is the fixed substrate, and MeCP2 level is the manipulated variable."
+    },
+    {
+      "claim_id": "CW2019-2",
+      "paper": "CW2019",
+      "system": "LUHMES-derived human dopaminergic neurons",
+      "intervention": "model discrimination: competing mechanistic models fit to the RNA-seq data; the slow-sites model uses a physics transport process",
+      "mediator_status": "MeCP2 creates the obstacles or slow sites",
+      "observable": "RNA Pol II elongation slowing and polymerase queueing, inferred via a one-dimensional transport model; a backward-propagating density shockwave",
+      "region_scope": "gene bodies",
+      "relation": "MeCP2 bound at methylated sites slows elongating Pol II and causes queueing (methylation increases slowing)",
+      "conditions": "a one-dimensional transport model with open boundaries fit to Log2FC across all seven lines",
+      "source_sentence": "\"MeCP2 creates “roadblocks” in gene bodies that slow down elongating RNA polymerase II, leading to polymerase queueing.\" (Significance)",
+      "notes": "This is the model-inferred mechanism. The measured data are transcription output (RNA-seq); the slowing and queueing are the model's explanation, selected against two rejected models."
+    },
+    {
+      "claim_id": "CW2019-3",
+      "paper": "CW2019",
+      "system": "LUHMES-derived human dopaminergic neurons",
+      "intervention": "MeCP2 mutants overexpressed with WT: R111G (cannot bind methylated DNA), R306C (cannot recruit NCoR)",
+      "mediator_status": "MeCP2 must bind methylated DNA and recruit the NCoR corepressor for repression",
+      "observable": "mCG-density-dependent transcriptional change (Log2FC)",
+      "region_scope": "gene bodies",
+      "relation": "no MeCP2 DNA binding or no NCoR recruitment means no methylation-dependent slowing (mediator necessity)",
+      "conditions": "R111G and R306C overexpression relative to WT MeCP2",
+      "source_sentence": "\"sevenfold overexpression of MeCP2-R111G caused no mCG-density-dependent transcriptional changes.\" (Results, MeCP2 Binding to Both DNA and NCoR)",
+      "notes": "Establishes that the 2019 direction is strictly MeCP2-dependent, which is why the mediator dimension is load-bearing."
+    }
+  ],
+  "comparison_inputs": {
+    "IGSR": {
+      "observable_class": "discrete_pause_metrics",
+      "bridge_stated": false,
+      "mediator_status": "unstated",
+      "system_class": "human_colorectal_carcinoma_HCT116",
+      "region_scope": "gene_bodies",
+      "evidence_type": "interventional_measured",
+      "manipulated_variable": "methylation",
+      "relation_direction": "methylation_reduces_slowing",
+      "backed_by": {
+        "observable_class": "IGSR-1",
+        "mediator_status": "IGSR-1",
+        "system_class": "IGSR-1",
+        "region_scope": "IGSR-1",
+        "evidence_type": "IGSR-1",
+        "manipulated_variable": "IGSR-1",
+        "relation_direction": "IGSR-2"
+      }
+    },
+    "CW2019": {
+      "observable_class": "continuous_slowdown_queueing",
+      "bridge_stated": false,
+      "mediator_status": "mecp2_necessary",
+      "system_class": "human_LUHMES_dopaminergic_neurons",
+      "region_scope": "gene_bodies",
+      "evidence_type": "model_inferred",
+      "manipulated_variable": "mecp2_level",
+      "relation_direction": "methylation_increases_slowing",
+      "backed_by": {
+        "observable_class": "CW2019-2",
+        "mediator_status": "CW2019-3",
+        "system_class": "CW2019-1",
+        "region_scope": "CW2019-1",
+        "evidence_type": "CW2019-2",
+        "manipulated_variable": "CW2019-1",
+        "relation_direction": "CW2019-1"
+      }
+    }
+  }
+}
